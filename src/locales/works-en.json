@@ -1,0 +1,68 @@
+{
+  "titles": {
+    "A1": "Paper A1 (analytical)",
+    "A2": "Paper A2 (analytical)",
+    "A3": "Paper A3 (analytical)",
+    "A4": "Paper A4 (analytical)",
+    "K1": "Paper K1 (constructive)",
+    "K2": "Paper K2 (constructive)",
+    "K3": "Paper K3 (constructive)",
+    "K4": "Paper K4 (constructive)",
+    "K5": "Paper K5 (constructive)",
+    "K6": "Paper K6 (constructive)",
+    "K7": "Paper K7 (constructive)",
+    "K8": "Paper K8 (constructive)",
+    "K9": "Paper K9 (constructive)",
+    "K10": "Paper K10 (constructive)",
+    "K11": "Paper K11 (constructive)",
+    "K12": "Paper K12 (constructive)",
+    "K13": "Paper K13 (constructive)",
+    "K14": "Paper K14 (constructive)",
+    "K15": "Paper K15 (constructive)",
+    "K16": "Paper K16 (constructive)",
+    "K17": "Paper K17 (constructive)"
+  },
+  "types": {
+    "analytic": "Analytical Work",
+    "constructive": "Constructive Work"
+  },
+  "typeDescriptions": {
+    "theory_disc": "Theoretical Elaboration, Discussion",
+    "theory_eval": "Theoretical Elaboration, Evaluation",
+    "theory_impl": "Theoretical Elaboration, Implementation",
+    "theory_impl_eval": "Theoretical Elaboration, Implementation, Evaluation",
+    "concept_impl_doc": "Concept, Implementation, Documentation, User Guide",
+    "concept_impl": "Theoretical Elaboration, Conceptual Design, Implementation",
+    "theory_concept_impl_eval": "Theoretical Elaboration, Conceptual Design, Implementation, Evaluation",
+    "theory_concept_impl": "Theoretical Elaboration, Conceptual Design, Implementation",
+    "concept_impl_proto": "Conceptual Design, Implementation, Prototype",
+    "theory_empeval": "Theoretical Elaboration, Empirical Evaluation",
+    "theory_example": "Theoretical Elaboration, Exemplary Implementation"
+  },
+  "criteriaLabels": {
+    "professionalCompetence": "Subject-related Work",
+    "useOfExpertise": "Application of Expertise",
+    "useMethods": "Application of Methods and Tools",
+    "feasibility": "Feasibility and Practical Relevance of Results",
+    "creativity": "Creativity",
+    "economic": "Economic Assessment",
+    "independence": "Independence and Initiative",
+    "systematic": "Systematic Approach",
+    "documentation": "Documentation",
+    "litResearch": "Literature Review",
+    "litUse": "Use and Integration of Sources"
+  },
+  "criteriaShortLabels": {
+    "professionalCompetence": "Subj.-related Work",
+    "useOfExpertise": "Appl. of Expertise",
+    "useMethods": "Appl. of Methods",
+    "feasibility": "Feasibility",
+    "creativity": "Creativity",
+    "economic": "Economic Assess.",
+    "independence": "Independence",
+    "systematic": "Systematics",
+    "documentation": "Documentation",
+    "litResearch": "Lit. Review",
+    "litUse": "Use of Literature"
+  }
+}

@@ -1,0 +1,87 @@
+/*
+ * Globale Styles
+ * Grundlegende und allgemeine Styles für die gesamte Anwendung
+ */
+
+body {
+    font-family: var(--font-family), sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    /* Spezifische Eigenschaften für bessere Performance */
+    transition: background-color var(--transition-speed) var(--transition-timing),
+    color var(--transition-speed) var(--transition-timing);
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--padding-lg);
+}
+
+.visualization-container {
+    font-family: var(--font-family), sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--padding-lg);
+    color: var(--color-text);
+}
+
+/* Full-width Utility */
+.full-width {
+    grid-column: span 1;
+}
+
+/* Container, die den Dark Mode gut respektieren sollen */
+.chart-container,
+.details-container,
+.usage-hints,
+.statistics-container,
+.work-type-analysis-section,
+.metrics-container,
+.grade-box,
+.metric-box {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Bessere Sichtbarkeit von Fehlermeldungen */
+.no-data-message {
+    text-align: center;
+    padding: var(--padding-lg);
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+/* Standard-Buttons */
+.action-button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: var(--padding-sm) var(--padding-lg);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-button:hover {
+    background-color: #7673c0; /* Dunklere Variante der Primärfarbe */
+}
+
+/* Dark Mode Anpassung für Buttons */
+[data-theme='dark'] .action-button:hover {
+    background-color: #9573d1;
+}
+
+/* Dark Mode Anpassungen für Standard-Elemente von Recharts */
+[data-theme='dark'] .recharts-default-tooltip {
+    background-color: rgba(40, 40, 40, 0.95) !important;
+    border-color: var(--color-border) !important;
+}
+
+[data-theme='dark'] .recharts-tooltip-label,
+[data-theme='dark'] .recharts-tooltip-item-name,
+[data-theme='dark'] .recharts-tooltip-item-value {
+    color: var(--color-text) !important;
+}

@@ -1,0 +1,68 @@
+{
+  "titles": {
+    "A1": "Arbeit A1 (analytisch)",
+    "A2": "Arbeit A2 (analytisch)",
+    "A3": "Arbeit A3 (analytisch)",
+    "A4": "Arbeit A4 (analytisch)",
+    "K1": "Arbeit K1 (konstruktiv)",
+    "K2": "Arbeit K2 (konstruktiv)",
+    "K3": "Arbeit K3 (konstruktiv)",
+    "K4": "Arbeit K4 (konstruktiv)",
+    "K5": "Arbeit K5 (konstruktiv)",
+    "K6": "Arbeit K6 (konstruktiv)",
+    "K7": "Arbeit K7 (konstruktiv)",
+    "K8": "Arbeit K8 (konstruktiv)",
+    "K9": "Arbeit K9 (konstruktiv)",
+    "K10": "Arbeit K10 (konstruktiv)",
+    "K11": "Arbeit K11 (konstruktiv)",
+    "K12": "Arbeit K12 (konstruktiv)",
+    "K13": "Arbeit K13 (konstruktiv)",
+    "K14": "Arbeit K14 (konstruktiv)",
+    "K15": "Arbeit K15 (konstruktiv)",
+    "K16": "Arbeit K16 (konstruktiv)",
+    "K17": "Arbeit K17 (konstruktiv)"
+  },
+  "types": {
+    "analytic": "Analytische Arbeit",
+    "constructive": "Konstruktive Arbeit"
+  },
+  "typeDescriptions": {
+    "theory_disc": "Theoretische Erarbeitung, Diskussion",
+    "theory_eval": "Theoretische Erarbeitung, Evaluation",
+    "theory_impl": "Theoretische Erarbeitung, Implementierung",
+    "theory_impl_eval": "Theoretische Erarbeitung, Implementierung, Evaluation",
+    "concept_impl_doc": "Konzept, Implementierung, Dokumentation, Benutzeranleitung",
+    "concept_impl": "Theoretische Erarbeitung, Konzeption, Implementierung",
+    "theory_concept_impl_eval": "Theoretische Erarbeitung, Konzeption, Implementierung, Evaluation",
+    "theory_concept_impl": "Theoretische Erarbeitung, Konzeption, Implementierung",
+    "concept_impl_proto": "Konzeption, Implementierung, Prototyp",
+    "theory_empeval": "Theoretische Erarbeitung, empirische Evaluation",
+    "theory_example": "Theoretische Erarbeitung, exemplarische Umsetzung"
+  },
+  "criteriaLabels": {
+    "professionalCompetence": "Fachliche Bearbeitung",
+    "useOfExpertise": "Nutzung von Fachwissen",
+    "useMethods": "Einsatz von Methoden",
+    "feasibility": "Umsetzbarkeit",
+    "creativity": "Kreativität",
+    "economic": "Wirtschaftliche Bewertung",
+    "independence": "Selbstständigkeit, Eigeninitiative",
+    "systematic": "Systematik",
+    "documentation": "Dokumentation",
+    "litResearch": "Literaturrecherche",
+    "litUse": "Verwendung der Literatur"
+  },
+  "criteriaShortLabels": {
+    "professionalCompetence": "Fachl. Bearbeitung",
+    "useOfExpertise": "Fachwissen",
+    "useMethods": "Methodeneinsatz",
+    "feasibility": "Umsetzbarkeit",
+    "creativity": "Kreativität",
+    "economic": "Wirtschaftl. Bewertung",
+    "independence": "Selbständigkeit",
+    "systematic": "Systematik",
+    "documentation": "Dokumentation",
+    "litResearch": "Literaturrecherche",
+    "litUse": "Literaturverwendung"
+  }
+}
