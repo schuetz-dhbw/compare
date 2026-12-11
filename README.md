@@ -4,6 +4,8 @@
 
 An interactive dashboard that compares AI-generated assessments of student papers with assessments by human examiners: overall grades, criterion scores, criterion weightings, similarity measures and rank correlation.
 
+**Live demo:** https://schuetz-dhbw.github.io/compare/
+
 > **Scope:** COMPARE is a research tool built to analyse the data behind one study. It is not a production grading system.
 
 ![Overview: KPI cards and grade distribution](docs/screenshots/overview.png)
