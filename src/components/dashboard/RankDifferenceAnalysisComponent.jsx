@@ -12,7 +12,7 @@ const RankDifferenceAnalysisComponent = ({ data }) => {
         chartType: CHART_TYPES.RANK_DIFFERENCE
     });
 
-    // Maximum Differenz für die Skalierung
+    // Maximum Differenz für die Skalierung (Balken starten in der Mitte, max. halbe Breite)
     const maxDiff = Math.max(...data.ranks.map(item => Math.abs(item.rankDiff)));
 
     return (
@@ -48,7 +48,7 @@ const RankDifferenceAnalysisComponent = ({ data }) => {
                     <tbody>
                     {data.topDifferenceItems.map((item, index) => {
                         const barColor = getDifferenceColor(item.absDiff * 5, chartColors);
-                        const barWidth = (item.absDiff / maxDiff) * 100;
+                        const barWidth = maxDiff ? (item.absDiff / maxDiff) * 50 : 0;
                         const barDirection = item.rankDiff > 0 ? 'right' : 'left';
 
                         return (

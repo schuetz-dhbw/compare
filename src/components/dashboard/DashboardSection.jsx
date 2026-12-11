@@ -31,7 +31,7 @@ const DASHBOARD_TABS = {
 };
 
 const DashboardSection = () => {
-    const { rawWorks, translatedWorks } = useAppContext();
+    const { rawWorks, translatedWorks, language } = useAppContext();
     const t = useTranslation();
 
     // State für aktiven Tab
@@ -59,8 +59,8 @@ const DashboardSection = () => {
 
     // Rangdaten berechnen
     const rankAnalysisData = useMemo(() => {
-        return calculateRankAnalysis(rawWorks, translatedWorks);
-    }, [rawWorks, translatedWorks]);
+        return calculateRankAnalysis(rawWorks, translatedWorks, language);
+    }, [rawWorks, translatedWorks, language]);
 
     // Formatierungs-Hilfsfunktion
     const formatValue = (value) => {

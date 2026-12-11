@@ -267,10 +267,11 @@ const pearsonCorrelation = (a, b) => {
  * Berechnet Rangdaten für alle Arbeiten
  * @param {Array} works - Alle Arbeiten
  * @param translatedWorks - Übersetzte Arbeiten
+ * @param {string} language - Aktuelle Sprache (Teil des Cache-Keys, da Titel übersetzt sind)
  * @returns {Object} - Rangdaten und Korrelation
  */
-export const calculateRankAnalysis = (works, translatedWorks) => {
-    const cacheKey = generateCacheKey({ key: 'rank_analysis' });
+export const calculateRankAnalysis = (works, translatedWorks, language) => {
+    const cacheKey = generateCacheKey({ key: 'rank_analysis' }, null, language);
 
     return getFromCacheOrCompute(dashboardCache.statistics, cacheKey, () => {
         // Erstelle Map für Titel-Lookup
