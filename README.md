@@ -1,193 +1,74 @@
-# COMPARE - Comparative Assessment Matrix for Performance Analysis and Review Evaluation
+# COMPARE
 
-Ein React-basiertes Visualisierungstool zum Vergleich von Bewertungen wissenschaftlicher Arbeiten durch KI und menschliche Gutachter.
+**Comparative Assessment Matrix for Performance Analysis and Review Evaluation**
 
-## 🎯 Projektziel
+An interactive dashboard that compares AI-generated assessments of student papers with assessments by human examiners: overall grades, criterion scores, criterion weightings, similarity measures and rank correlation.
 
-Diese Anwendung ermöglicht die interaktive Visualisierung und Analyse von Bewertungen wissenschaftlicher Arbeiten. Sie vergleicht KI-generierte Bewertungen mit menschlichen Beurteilungen und bietet verschiedene Visualisierungsoptionen, um Unterschiede und Ähnlichkeiten zu identifizieren.
+> **Scope:** COMPARE is a research tool built to analyse the data behind one study. It is not a production grading system.
 
-## ✨ Features
+![Overview: KPI cards and grade distribution](docs/screenshots/overview.png)
 
-### Visualisierungstypen
-- **Zielerreichungsgrade**: Darstellung der ursprünglichen Bewertungsscores (0-100%)
-- **Gewichtungen**: Visualisierung der relativen Gewichtung einzelner Kriterien
-- **Gewichtete Werte**: Anzeige der gewichteten Bewertungspunkte
-- **Kombinierte Darstellung**: Simultane Darstellung von Scores und Gewichtungen
-- **Statistische Analyse**: Varianz- und Korrelationsanalysen zwischen den Bewertungen
-- **Arbeitstyp-Analyse**: Vergleich von Differenzen basierend auf Arbeitstypen (analytisch vs. konstruktiv)
+## Research question
 
-### Diagrammtypen
-- Balkendiagramme
-- Liniendiagramme
-- Spinnendiagramme (Radar Charts)
-- Kombinierte Diagramme
-- Heatmaps und Korrelationsmatrizen
+Can a large language model assess student papers in a way that matches human examiners, and where exactly do the two differ? The study looked beyond the final grade: for each of eleven assessment criteria it compares the score *and* the weight that AI and humans assigned, to explain where grade differences come from.
 
-### Weitere Features
-- Dark/Light Mode Umschaltung
-- Mehrsprachigkeit (Deutsch/Englisch)
-- Responsive Design
-- Erweitertes Error Handling
-- Interaktive Tooltips
-- Detaillierte Metriken und Statistiken
+## Key findings (dataset in this repository)
 
-## 🚀 Installation
+21 student papers (4 analytical, 17 constructive), each graded by a human examiner and by the AI on the German scale (1.0 = best, 4.0 = pass).
 
-### Voraussetzungen
-- Node.js (>= 14.0.0)
-- npm oder yarn
+- **The AI compresses the grading scale.** AI grades range only from 1.8 to 2.6 (SD 0.24), human grades from 1.0 to 4.0 (SD 1.11). Mean grades are similar (2.16 vs. 2.02).
+- **The AI does not separate weak from strong work.** The five papers that humans graded 3.5–4.0 received AI grades between 2.3 and 2.6, while very good papers (human 1.0–1.2) were graded lower by the AI.
+- **The ranking agrees only moderately.** Spearman's ρ = 0.64 (average ranks for ties). Mean absolute grade difference: 0.82.
+- Only 6 of 21 papers differ by less than 0.5 grade points; 5 differ by more than 1.0.
 
-### Setup
+## Features
 
-1. Repository klonen:
+- **Analytics dashboard** with tabs for overview, grade distribution (boxplot, violin plot), rank analysis, criteria analysis, similarity analysis and analysis by work type
+- **Per-paper views** of scores, weightings, combined values and statistics (bar, line, radar and composed charts)
+- **Similarity measures:** cosine similarity and normalized Euclidean distance between AI and human score vectors, with research-based thresholds
+- **Weighting analysis:** how often AI and humans deviated from the standard criterion weights, and how much each criterion contributes to the grade difference
+- German / English interface, light / dark theme
+
+![Rank analysis](docs/screenshots/rank-analysis.png)
+
+![Criteria analysis in dark mode](docs/screenshots/criteria-analysis-dark.png)
+
+## Data and privacy
+
+The dataset contains real assessments. To protect the students, all paper titles were replaced by neutral identifiers (`A1`–`A4` analytical, `K1`–`K17` constructive) and the order of the papers was randomized. Grades, criterion scores and weights are unchanged.
+
+## Tech stack and architecture
+
+- **React 19** with **Vite**, charts with **Recharts**, plain CSS with custom properties for theming
+- **State:** a single React Context (`src/AppContext.jsx`) holds the selected paper, view mode, language and theme
+- **Data:** `src/data/works.js` (scores, weights, grades); translations of labels in `src/locales/`
+- **Computation:** pure functions in `src/utils/` (vector similarity, statistics, rank analysis, criteria aggregation) with a small cache layer; components only render
+- **Components:** `src/components/dashboard/` (analytics dashboard and its tabs), `src/components/charts/` (reusable chart wrappers), `src/components/visualization/` (per-paper views)
+
+## Getting started
+
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
-git clone https://github.com/your-username/visualization-app.git
-cd visualization-app
-```
-
-2. Abhängigkeiten installieren:
-```bash
+git clone https://github.com/schuetz-dhbw/compare.git
+cd compare
 npm install
+npm run dev
 ```
 
-Dies installiert automatisch alle notwendigen Abhängigkeiten, einschließlich Recharts für die Visualisierungen.
+The app then runs at `http://localhost:5173`.
 
-3. Entwicklungsserver starten:
-```bash
-npm start
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint |
 
-Die Anwendung ist dann unter `http://localhost:3000` verfügbar.
+## Publication
 
-## 📁 Projektstruktur
+Schuetz & Hänisch: *Enhancing Student Evaluation with AI-Driven Text Analysis for Quality Assurance in Higher Education.* ATINER conference 2025, Athens (accepted, not yet published).
 
-```
-src/
-├── components/
-│   ├── charts/                 # Chart-Komponenten
-│   │   ├── BarChartComponent.jsx
-│   │   ├── LineChartComponent.jsx
-│   │   ├── RadarChartComponent.jsx
-│   │   └── ...
-│   ├── common/                 # Wiederverwendbare Komponenten
-│   │   ├── DarkModeToggle.jsx
-│   │   ├── ErrorBoundary.jsx
-│   │   └── ...
-│   └── visualization/          # Hauptvisualisierungs-Komponenten
-│       ├── HeaderSection.jsx
-│       ├── ControlSection.jsx
-│       ├── MetricsSection.jsx
-│       └── ...
-├── constants/                  # Konstanten
-│   ├── chartConfig.js
-│   ├── chartConstants.js
-│   ├── languages.js
-│   └── thresholds.js
-├── data/                       # Datenbasis
-│   └── works.js               # Bewertungsdaten
-├── hooks/                      # Custom React Hooks
-│   └── useTranslation.js
-├── locales/                    # Übersetzungen
-│   ├── de.js
-│   ├── en.js
-│   └── ...
-├── styles/                     # Globale Styles
-│   ├── global.css
-│   └── variables.css
-├── utils/                      # Hilfsfunktionen
-│   └── dataTransformers/       # Hilfsunktionen zur Datentransformation
-│       ├── cacheUtils.js
-│       ├── chartDataUtils.js
-│       ├── mathUtils.js
-│       ├── ...
-│   ├── darkmode.js
-│   └── translationHelpers.js
-├── App.js                     # Hauptkomponente
-├── AppContext.js              # React Context für globalen State
-└── index.js                   # Einstiegspunkt
-```
+## Development note
 
-## 🔧 Architektur
-
-### State Management
-- Verwendet React Context API für globales State Management
-- Context verwaltet:
-    - Ausgewählte Arbeit
-    - Diagrammtyp
-    - Spracheinstellung
-    - Dark Mode
-
-### Datenverarbeitung
-- Umfangreiche Datenverarbeitungsfunktionen in `utils/dataTransformers/`
-- Berechnung von:
-    - Kosinus-Ähnlichkeit
-    - Euklidischer Distanz
-    - Statistische Metriken
-    - Varianzen und Korrelationen
-
-### Komponenten-Design
-- Modulare, wiederverwendbare Komponenten
-- Trennung von Präsentation und Logik
-- Mehrere Error Boundary Layers
-- Custom Hooks für Übersetzungen
-
-## 🛠 Technologie-Stack
-
-- **React** 18.x
-- **Recharts** 2.x für Datenvisualisierung (Balken-, Linien- und Spinnendiagramme)
-- **CSS Custom Properties** für Theming
-- **React Context** für State Management
-- **Error Boundaries** für robustes Error Handling
-
-## 🌐 Internationalisierung
-
-Die Anwendung unterstützt:
-- Deutsch (Standard)
-- Englisch
-
-Übersetzungen werden in separaten JSON-Dateien verwaltet und über einen custom Hook bereitgestellt.
-
-## 📊 Datenformat
-
-Die Bewertungsdaten folgen einem strukturierten Format:
-
-- key: "identifier",
-- typeKey: "analytic" | "constructive",
-- criteriaKeys: [...],
-- aiScores: [...],
-- humanScores: [...],
-- aiWeights: [...],
-- humanWeights: [...],
-- aiGrade: number,
-- humanGrade: number
-
-## 🎨 Styling
-
-- CSS Variables für einfaches Theming
-- Dark/Light Mode Unterstützung
-- Responsive Design für alle Gerätegrößen
-- Konsistentes Design-System
-
-## 📈 Performance-Optimierungen
-
-- Verwendung von `useMemo` für rechenintensive Operationen
-- Lazy Loading von Komponenten
-- Optimierte Render-Zyklen durch Context-Splitting
-
-## 🚀 Deployment
-
-### Build für Produktion
-
-```bash
-npm run build
-```
-
-Erzeugt einen optimierten Build im `build` Verzeichnis.
-
-### Deployment-Optionen
-
-Die Anwendung kann auf folgenden Plattformen deployed werden:
-- Vercel
-- Netlify
-- GitHub Pages
-- Eigener Webserver
+COMPARE was originally built in 2025 by the author as a Create React App project. In 2026 it was modernized with the help of an AI assistant (Claude): migration to Vite, dependency updates, lint fixes, removal of dead code, a tie-corrected Spearman correlation, anonymization of the data and this README. Research design, data and analysis concept are the author's own.
