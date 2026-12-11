@@ -23,13 +23,13 @@ const SpearmanCorrelationComponent = ({ data }) => {
     // Anzahl der Arbeiten
     const n = data.ranks.length;
 
-    // FIXED: Scales - rank 1 should be at BOTTOM, rank n at TOP
+    // Scales: rank 1 should be at BOTTOM, rank n at TOP
     const xScale = (rank) => {
         return padding.left + (width - padding.left - padding.right) * (rank - 1) / (n - 1);
     };
 
     const yScale = (rank) => {
-        // FIXED: Invert the scale so rank 1 is at bottom, rank n at top
+        // Invert the scale so rank 1 is at bottom, rank n at top
         return padding.top + (height - padding.top - padding.bottom) * (n - rank) / (n - 1);
     };
 

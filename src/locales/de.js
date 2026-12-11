@@ -154,7 +154,7 @@ export const de = {
     metricsDescriptions: {
         cosineDescription: "Misst die Winkelähnlichkeit zwischen KI- und Human-Bewertungen (1,0 = identisch, 0,0 = völlig unterschiedlich)",
         distanceDescription: "Euklidische Distanz zwischen KI- und Human-Bewertungen (niedriger = ähnlicher)",
-        normalizedDistanceDescription: "Prozentsatz der theoretischen maximalen Uneinigkeit zwischen Bewertungen", // NEW
+        normalizedDistanceDescription: "Prozentsatz der theoretischen maximalen Uneinigkeit zwischen Bewertungen",
         gradeDifferenceDescription: "Unterschied zwischen den finalen Noten von KI und Human"
     },
     metricsQuality: {
@@ -166,7 +166,7 @@ export const de = {
     metrics: {
         cosine: "Kosinus-Ähnlichkeit",
         distance: "Euklidische Distanz",
-        normalizedDistance: "Normalisierte Euklidische Distanz", // NEW
+        normalizedDistance: "Normalisierte Euklidische Distanz",
         avgDifference: "Durchschnittliche Differenz",
         maxDiff: "Max",
         minDiff: "Min",

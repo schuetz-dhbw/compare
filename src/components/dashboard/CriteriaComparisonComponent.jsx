@@ -34,18 +34,12 @@ const CriteriaComparisonComponent = ({ rawWorks, analysisType }) => {
 
     // Calculate enhanced metrics
     const enhancedMetrics = useMemo(() => {
-        console.log('Calculating enhanced metrics for rawWorks:', rawWorks?.length || 0);
-        const result = calculateEnhancedCriteriaMetrics(rawWorks);
-        console.log('Enhanced metrics result:', result);
-        return result;
+        return calculateEnhancedCriteriaMetrics(rawWorks);
     }, [rawWorks]);
 
     if (!enhancedMetrics) {
-        console.log('No enhanced metrics available');
         return <div className="no-data-message">{t('noDataAvailable', 'errors')}</div>;
     }
-
-    console.log('Enhanced metrics summary:', enhancedMetrics.summary);
 
     // Transform data for charts with translations
     const validComparisonData = enhancedMetrics.validCriteriaAverages.map(item => ({

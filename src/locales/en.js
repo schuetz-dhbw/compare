@@ -149,7 +149,7 @@ export const en = {
     metricsDescriptions: {
         cosineDescription: "Measures angle similarity between AI and human ratings (1.0 = identical, 0.0 = completely different)",
         distanceDescription: "Euclidean distance between AI and human ratings (lower = more similar)",
-        normalizedDistanceDescription: "Percentage of theoretical maximum disagreement between ratings", // NEW
+        normalizedDistanceDescription: "Percentage of theoretical maximum disagreement between ratings",
         gradeDifferenceDescription: "Difference between the final grades of AI and human"
     },
     metricsQuality: {
@@ -161,7 +161,7 @@ export const en = {
     metrics: {
         cosine: "Cosine Similarity",
         distance: "Euclidean Distance",
-        normalizedDistance: "Normalized Euclidean Distance", // NEW
+        normalizedDistance: "Normalized Euclidean Distance",
         avgDifference: "Average Difference",
         maxDiff: "Max",
         minDiff: "Min",

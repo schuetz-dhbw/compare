@@ -10,7 +10,6 @@ import { DATA_KEYS } from '../../constants/chartConstants';
  */
 export const calculateEnhancedCriteriaMetrics = (works) => {
     if (!works || works.length === 0) {
-        console.log('No works provided to calculateEnhancedCriteriaMetrics');
         return null;
     }
 
@@ -105,7 +104,6 @@ export const calculateEnhancedCriteriaMetrics = (works) => {
         });
     });
 
-    console.log('Criteria map after processing:', criteriaMap);
 
     // Calculate metrics for valid comparisons only
     const validCriteriaAverages = [];
@@ -115,13 +113,6 @@ export const calculateEnhancedCriteriaMetrics = (works) => {
     criteriaMap.forEach((data, key) => {
         const validCount = data.validComparisons.length;
 
-        console.log(`Processing criterion ${key}:`, {
-            validCount,
-            totalWorks: data.totalWorks,
-            aiOnlyWeighted: data.aiOnlyWeighted,
-            humanOnlyWeighted: data.humanOnlyWeighted,
-            bothZeroWeight: data.bothZeroWeight
-        });
 
         if (validCount > 0) {
             // Calculate averages for valid comparisons
@@ -169,11 +160,6 @@ export const calculateEnhancedCriteriaMetrics = (works) => {
         });
     });
 
-    console.log('Final results:', {
-        validCriteriaAverages: validCriteriaAverages.length,
-        weightingDisagreementStats: weightingDisagreementStats.length,
-        zeroWeightAnalysis: zeroWeightAnalysis.length
-    });
 
     // Sort arrays by relevant metrics
     validCriteriaAverages.sort((a, b) => b[DATA_KEYS.DIFF] - a[DATA_KEYS.DIFF]);

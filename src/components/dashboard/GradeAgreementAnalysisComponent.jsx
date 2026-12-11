@@ -4,7 +4,7 @@ import BaseChartComponent from '../charts/BaseChartComponent';
 import useChart from '../../hooks/useChart';
 import { CHART_TYPES, ANALYSIS_TYPES } from '../../constants/chartConstants';
 
-const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => { // ADD translatedWorks prop
+const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => {
     const {
         t,
         chartDimensions,
@@ -51,7 +51,7 @@ const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => { // ADD
             }
 
             return {
-                title: titleMap.get(work.key) || work.title || work.key, // FIX: Use translated title
+                title: titleMap.get(work.key) || work.title || work.key,
                 aiGrade: work.aiGrade,
                 humanGrade: work.humanGrade,
                 difference: gradeDiff,
@@ -92,7 +92,7 @@ const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => { // ADD
                 total
             }
         };
-    }, [works, translatedWorks, chartColors, t]); // ADD translatedWorks to dependencies
+    }, [works, translatedWorks, chartColors, t]);
 
     if (!agreementData.chartData.length) {
         return <div className="no-data-message">{t('noDataAvailable', 'errors')}</div>;
@@ -188,7 +188,7 @@ const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => { // ADD
                     </thead>
                     <tbody>
                     {agreementData.agreementDetails.map((item, index) => {
-                        // FIX: Get correct translation for agreement level
+                        // Get correct translation for agreement level
                         let agreementText;
                         if (item.category === 'strong') {
                             agreementText = t('strongAgreement', 'dashboard');

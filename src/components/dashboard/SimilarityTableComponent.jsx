@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import useChart from '../../hooks/useChart';
 import { CHART_TYPES, ANALYSIS_TYPES } from '../../constants/chartConstants';
 import {calculateSimilarityMetrics} from "../../utils/dataTransformers";
-import {QUALITY_THRESHOLDS} from "../../constants/metrics"; // ADD this import
+import {QUALITY_THRESHOLDS} from "../../constants/metrics";
 
 const SimilarityTableComponent = ({ works }) => {
     const {
