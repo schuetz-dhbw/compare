@@ -14,11 +14,12 @@ Can a large language model assess student papers in a way that matches human exa
 
 ## Key findings (dataset in this repository)
 
-21 student papers (4 analytical, 17 constructive), each graded by a human examiner and by the AI on the German scale (1.0 = best, 4.0 = pass).
+21 computer science research papers from final-year students in a dual study programme (4 analytical, 17 constructive). Each paper was graded by one of three human experts and by Claude Sonnet 3.7, using the same rubric and the German scale (1.0 = best, 4.0 = pass).
 
 - **The AI compresses the grading scale.** AI grades range only from 1.8 to 2.6 (SD 0.24), human grades from 1.0 to 4.0 (SD 1.11). Mean grades are similar (2.16 vs. 2.02).
 - **The AI does not separate weak from strong work.** The five papers that humans graded 3.5–4.0 received AI grades between 2.3 and 2.6, while very good papers (human 1.0–1.2) were graded lower by the AI.
-- **The ranking agrees only moderately.** Spearman's ρ = 0.64 (average ranks for ties). Mean absolute grade difference: 0.82.
+- **The ranking agrees only moderately.** Spearman's ρ = 0.64 (the paper reports 0.69, see [note](#publication)). Mean absolute grade difference: 0.82.
+- **Weightings:** humans adapted the suggested criterion weights in 90.5 % of the papers, the AI in only 19.0 %.
 - Only 6 of 21 papers differ by less than 0.5 grade points; 5 differ by more than 1.0.
 
 ## Features
@@ -67,7 +68,9 @@ The app then runs at `http://localhost:5173`.
 
 ## Publication
 
-Schuetz & Hänisch: *Enhancing Student Evaluation with AI-Driven Text Analysis for Quality Assurance in Higher Education.* ATINER conference 2025, Athens (accepted, not yet published).
+Schütz, F., Hutzschenreuter, A., & Hänisch, T.: *AI vs. Human Evaluation of Student Research Papers in Dual University Education: A Comparative Analysis.* ATINER conference 2025, Athens (accepted, not yet published).
+
+**Note on Spearman's ρ:** The paper reports ρ = 0.69, the dashboard now shows ρ = 0.64. Many papers share the same grade (e.g. five AI grades of 2.0). The original implementation broke these ties by the order of the papers in the data file and applied the formula ρ = 1 − 6Σd² / (n(n² − 1)), which is only exact without ties. With the original order this gives 0.69. The current version assigns tied grades their average rank and computes ρ as the Pearson correlation of the ranks, which is the standard treatment of ties and independent of the order. Both values indicate a moderate correlation (0.4–0.7), so the conclusions of the paper are unaffected. The other key figures of the paper (grade ranges, medians, agreement levels, weighting adaptation) are reproduced unchanged.
 
 ## Development note
 
