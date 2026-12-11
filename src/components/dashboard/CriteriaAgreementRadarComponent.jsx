@@ -6,12 +6,10 @@ import { CHART_TYPES, ANALYSIS_TYPES } from '../../constants/chartConstants';
 import { calculateCriteriaAgreementData } from '../../utils/statistics/criteriaAgreementUtils';
 import CustomTooltip from '../charts/CustomTooltip';
 
-const CriteriaAgreementRadarComponent = ({ works, language }) => {
+const CriteriaAgreementRadarComponent = ({ works }) => {
     const {
         t,
-        chartColors,
-        radarConfig,
-        tooltipConfig
+        chartColors
     } = useChart({
         analysisType: ANALYSIS_TYPES.DASHBOARD,
         chartType: CHART_TYPES.RADAR
@@ -19,8 +17,8 @@ const CriteriaAgreementRadarComponent = ({ works, language }) => {
 
     // Calculate criteria agreement data
     const agreementData = useMemo(() => {
-        return calculateCriteriaAgreementData(works, language);
-    }, [works, language]);
+        return calculateCriteriaAgreementData(works);
+    }, [works]);
 
     // Transform data for radar chart with color coding
     const radarData = useMemo(() => {

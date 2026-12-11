@@ -131,7 +131,7 @@ const GradeAgreementAnalysisComponent = ({ works, translatedWorks }) => { // ADD
                     </div>
                     <div className="data-label">{t('substantialDisagreement', 'dashboard')}</div>
                     <div className="item-description">
-                        {formatValue(agreementData.chartData[2].percentage)}% <br/> ({t('gradeDiff', 'dashboard')} >1.0)
+                        {formatValue(agreementData.chartData[2].percentage)}% <br/> ({t('gradeDiff', 'dashboard')} &gt;1.0)
                     </div>
                 </div>
             </div>

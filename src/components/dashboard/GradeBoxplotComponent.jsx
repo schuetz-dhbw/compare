@@ -1,9 +1,23 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import BaseChartComponent from '../charts/BaseChartComponent';
 import useChart from '../../hooks/useChart';
 import { CHART_TYPES } from '../../constants/chartConstants';
 
-const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works prop
+// Chart dimensions (module level, so memoized values stay stable between renders)
+const width = 400;
+const height = 600;
+const margin = { top: 40, right: 60, bottom: 60, left: 60 };
+const plotWidth = width - margin.left - margin.right;
+const plotHeight = height - margin.top - margin.bottom;
+const boxWidth = 60;
+const aiBoxX = margin.left + plotWidth * 0.25 - boxWidth / 2;
+const humanBoxX = margin.left + plotWidth * 0.75 - boxWidth / 2;
+
+// Deterministic horizontal jitter in [-0.5, 0.5) (golden-ratio sequence), so points
+// do not jump around on re-render
+const jitter = (index) => ((index * 0.6180339887) % 1) - 0.5;
+
+const GradeBoxplotComponent = ({ data, analysisType, works }) => {
     const {
         t,
         chartColors
@@ -12,27 +26,16 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         chartType: CHART_TYPES.BOXPLOT
     });
 
-    // Smaller dimensions
-    const width = 400; // REDUCED from 800
-    const height = 600;
-    const margin = { top: 40, right: 60, bottom: 60, left: 60 };
-    const plotWidth = width - margin.left - margin.right;
-    const plotHeight = height - margin.top - margin.bottom;
-
     // Calculate scale for grades
     const minGrade = Math.min(data[0].min, data[1].min) - 0.2;
     const maxGrade = Math.max(data[0].max, data[1].max) + 0.2;
     const gradeRange = maxGrade - minGrade;
 
     // Scale function
-    const yScale = (grade) => {
-        return margin.top + plotHeight - ((grade - minGrade) / gradeRange) * plotHeight;
-    };
-
-    // Box positions
-    const boxWidth = 60; // REDUCED from 80
-    const aiBoxX = margin.left + plotWidth * 0.25 - boxWidth / 2;
-    const humanBoxX = margin.left + plotWidth * 0.75 - boxWidth / 2;
+    const yScale = useCallback(
+        (grade) => margin.top + plotHeight - ((grade - minGrade) / gradeRange) * plotHeight,
+        [minGrade, gradeRange]
+    );
 
     // Prepare data points for scatter overlay
     const dataPoints = useMemo(() => {
@@ -52,7 +55,7 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         // AI points
         dataPoints.aiPoints.forEach((grade, index) => {
             const centerX = aiBoxX + boxWidth / 2;
-            const jitterX = centerX + (Math.random() - 0.5) * jitterWidth;
+            const jitterX = centerX + jitter(index) * jitterWidth;
             const y = yScale(grade);
 
             points.push({
@@ -69,7 +72,7 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         // Human points
         dataPoints.humanPoints.forEach((grade, index) => {
             const centerX = humanBoxX + boxWidth / 2;
-            const jitterX = centerX + (Math.random() - 0.5) * jitterWidth;
+            const jitterX = centerX + jitter(index) * jitterWidth;
             const y = yScale(grade);
 
             points.push({
@@ -84,7 +87,7 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         });
 
         return points;
-    }, [dataPoints, aiBoxX, humanBoxX, boxWidth, yScale, chartColors, works]);
+    }, [dataPoints, yScale, chartColors, works]);
 
     // Memoize boxplot elements
     const boxplotElements = useMemo(() => {
@@ -142,7 +145,7 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         });
 
         return elements;
-    }, [data, aiBoxX, humanBoxX, boxWidth, chartColors, yScale, t, height, margin]);
+    }, [data, chartColors, yScale, t]);
 
     // Y-axis ticks
     const yTicks = useMemo(() => {
@@ -170,7 +173,7 @@ const GradeBoxplotComponent = ({ data, analysisType, works }) => { // ADD works 
         }
 
         return ticks;
-    }, [minGrade, maxGrade, yScale, margin]);
+    }, [minGrade, maxGrade, yScale]);
 
     return (
         <BaseChartComponent height={height}>

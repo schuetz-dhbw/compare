@@ -3,10 +3,9 @@ import { calculateCosineSimilarity } from '../dataTransformers/mathUtils';
 /**
  * Calculates cosine similarity for each criterion across all works
  * @param {Array} works - Array of all works
- * @param {string} language - Current language for translations
  * @returns {Array} Array of objects with criterion data and similarity values
  */
-export const calculateCriteriaAgreementData = (works, language) => {
+export const calculateCriteriaAgreementData = (works) => {
     if (!works || works.length === 0) return [];
 
     // Get all unique criteria keys

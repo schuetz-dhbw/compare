@@ -4,6 +4,27 @@ import BaseChartComponent from '../charts/BaseChartComponent';
 import useChart from '../../hooks/useChart';
 import { CHART_TYPES, ANALYSIS_TYPES } from '../../constants/chartConstants';
 
+// Tooltip for the adaptation pie charts (module level, so it is not re-created on every render)
+const AdaptationTooltip = ({ active, payload, t }) => {
+    if (active && payload && payload.length) {
+        const data = payload[0].payload;
+        return (
+            <div className="custom-tooltip">
+                <p className="tooltip-title">{data.name}</p>
+                <p className="tooltip-item">
+                    <span className="tooltip-label">{t('count', 'tableHeaders')}: </span>
+                    <span className="tooltip-value">{data.count}</span>
+                </p>
+                <p className="tooltip-item">
+                    <span className="tooltip-label">{t('percentage', 'dashboard')}: </span>
+                    <span className="tooltip-value">{data.value.toFixed(1)}%</span>
+                </p>
+            </div>
+        );
+    }
+    return null;
+};
+
 const WeightingAdaptationComponent = ({ works }) => {
     const {
         t,
@@ -93,27 +114,6 @@ const WeightingAdaptationComponent = ({ works }) => {
         return <div className="no-data-message">{t('noDataAvailable', 'errors')}</div>;
     }
 
-    // Custom tooltip
-    const CustomTooltip = ({ active, payload }) => {
-        if (active && payload && payload.length) {
-            const data = payload[0].payload;
-            return (
-                <div className="custom-tooltip">
-                    <p className="tooltip-title">{data.name}</p>
-                    <p className="tooltip-item">
-                        <span className="tooltip-label">{t('count', 'tableHeaders')}: </span>
-                        <span className="tooltip-value">{data.count}</span>
-                    </p>
-                    <p className="tooltip-item">
-                        <span className="tooltip-label">{t('percentage', 'dashboard')}: </span>
-                        <span className="tooltip-value">{data.value.toFixed(1)}%</span>
-                    </p>
-                </div>
-            );
-        }
-        return null;
-    };
-
     return (
         <div className="component-container">
             <h4 className="subtitle">{t('weightingAdaptation', 'dashboard') || 'Weighting Adaptation Analysis'}</h4>
@@ -159,7 +159,7 @@ const WeightingAdaptationComponent = ({ works }) => {
                                     <Cell key={`ai-cell-${index}`} fill={entry.color} />
                                 ))}
                             </Pie>
-                            <Tooltip content={<CustomTooltip />} />
+                            <Tooltip content={<AdaptationTooltip t={t} />} />
                             <Legend />
                         </PieChart>
                     </BaseChartComponent>
@@ -182,7 +182,7 @@ const WeightingAdaptationComponent = ({ works }) => {
                                     <Cell key={`human-cell-${index}`} fill={entry.color} />
                                 ))}
                             </Pie>
-                            <Tooltip content={<CustomTooltip />} />
+                            <Tooltip content={<AdaptationTooltip t={t} />} />
                             <Legend />
                         </PieChart>
                     </BaseChartComponent>

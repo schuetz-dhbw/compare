@@ -158,7 +158,7 @@ const SimilarityAgreementDistributionComponent = ({ works, translatedWorks }) =>
                             </div>
                             <div className="data-label" style={{ fontSize: 'var(--font-size-xs)' }}>{t('highSimilarity', 'dashboard')}</div>
                             <div className="item-description">
-                                {formatValue((similarityData.summary.cosine.high / similarityData.summary.total) * 100)}%  <br/> ({t('cosineSimilarity', 'dashboard')} >{QUALITY_THRESHOLDS.COSINE.EXCELLENT})
+                                {formatValue((similarityData.summary.cosine.high / similarityData.summary.total) * 100)}%  <br/> ({t('cosineSimilarity', 'dashboard')} &gt;{QUALITY_THRESHOLDS.COSINE.EXCELLENT})
                             </div>
                         </div>
                         <div>
